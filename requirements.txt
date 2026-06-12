@@ -1,0 +1,49 @@
+# ConVul — pinned runtime dependencies
+# Python >= 3.9 required (tested on 3.9 with CUDA 11.8)
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# On HPC (conda env):
+#   conda activate notebook-env
+#   pip install -r requirements.txt
+
+# ── Deep learning core ─────────────────────────────────────────────────────────
+torch==2.1.2
+torchvision==0.16.2          # pulled in by torch; needed by some HF internals
+
+# ── HuggingFace stack ──────────────────────────────────────────────────────────
+transformers==4.40.2
+datasets==2.19.1
+tokenizers==0.19.1
+huggingface-hub==0.23.0
+accelerate==0.30.1           # optional but recommended for multi-GPU
+
+# ── Scientific stack ───────────────────────────────────────────────────────────
+numpy==1.26.4
+scipy==1.13.0
+scikit-learn==1.4.2
+pandas==2.2.2
+pyarrow==16.0.0              # parquet I/O
+
+# ── Graph (CWE taxonomy tree) ──────────────────────────────────────────────────
+networkx==3.3
+
+# ── Visualisation ──────────────────────────────────────────────────────────────
+matplotlib==3.8.4
+seaborn==0.13.2
+
+# ── Notebook runtime ───────────────────────────────────────────────────────────
+jupyter==1.0.0
+nbconvert==7.16.4
+ipykernel==6.29.4
+tqdm==4.66.4
+
+# ── Utilities ──────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1         # loads .env file
+requests==2.32.2             # GitHub API / CWE XML download
+lizard==1.17.10              # code complexity (optional, used if needed)
+
+# ── Optional: mixed-precision / performance ────────────────────────────────────
+# apex is not pip-installable; install from source on HPC if needed.
+# The notebooks use torch.cuda.amp (built-in) and do not require apex.
